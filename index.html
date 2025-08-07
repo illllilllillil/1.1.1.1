@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>discord.gg/uaee</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      background: url('https://media.discordapp.net/attachments/1386835127958507611/1402495648552583268/R.png?ex=689570db&is=68941f5b&hm=566f2605d24d95c25c145a5b041d97fe0092be88997859dbba97b5b16e38eea5&=&format=webp&quality=lossless&width=576&height=770') no-repeat center center fixed;
+      background-size: cover;
+      font-family: 'Courier New', Courier, monospace;
+      color: #8B4513;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      flex-direction: column;
+      text-align: center;
+    }
+
+    .image-container img {
+      width: 750px;
+      height: auto;
+      border: 2px solid #8B4513;
+      border-radius: 15px;
+      box-shadow: 0 0 15px rgba(139, 69, 19, 0.7);
+    }
+
+    .info {
+      margin-top: 20px;
+      font-size: 1.5em;
+      color: #8B4513;
+      text-shadow: 0px 0px 8px #8B4513, 0px 0px 15px #8B4513, 0px 0px 25px #8B4513;
+      letter-spacing: 4.5px;
+      white-space: pre-wrap;
+    }
+
+    .text {
+      margin-top: 20px;
+      font-size: 3em;
+      color: #8B4513;
+      text-shadow: 0px 0px 8px #8B4513, 0px 0px 15px #8B4513, 0px 0px 25px #8B4513;
+      letter-spacing: 4.5px;
+    }
+  </style>
+</head>
+<body>
+  <div class="image-container">
+    <img src="https://media.discordapp.net/attachments/1386835127958507611/1402496617436680192/saudi-dance-dancing-man.gif?ex=689571c2&is=68942042&hm=d21d045dc4e2f638e3319045ad4a133fb8dfdca0b6bda28dff8f18f08b0f09d1&=&width=198&height=113" alt="Discord Image">
+  </div>
+
+  <audio autoplay loop>
+    <source src="https://cdn.discordapp.com/attachments/1292128524903387189/1402386269195206737/-_..mp3?ex=68950afd&is=6893b97d&hm=08514d72bb25fe90dd1f7bdc4e7157c5f52243550452a81054fa1416f1ec3b78&" type="audio/mpeg">
+    Your browser does not support the audio element.
+  </audio>
+
+  <div class="info" id="ip-info">
+    <strong>IP: <span id="ip"></span></strong><br>
+    <span><strong>City:</strong> <span id="city"></span></span><br>
+    <span><strong>Region:</strong> <span id="region"></span></span><br>
+    <span><strong>Country:</strong> <span id="country"></span></span><br>
+    <span><strong>Location:</strong> <span id="loc"></span></span><br>
+    <span><strong>Organization:</strong> <span id="org"></span></span><br>
+    <span><strong>Timezone:</strong> <span id="timezone"></span></span>
+  </div>
+
+  <div class="text">Oops your server Owned by Dx</div>
+
+  <script>
+    fetch('https://ipinfo.io/json')
+      .then(response => response.json())
+      .then(data => {
+        delete data.readme;
+        document.getElementById('ip').textContent = data.ip;
+        document.getElementById('city').textContent = data.city;
+        document.getElementById('region').textContent = data.region;
+        document.getElementById('country').textContent = data.country;
+        document.getElementById('loc').textContent = data.loc;
+        document.getElementById('org').textContent = data.org;
+        document.getElementById('timezone').textContent = data.timezone;
+      });
+  </script>
+</body>
+</html>
